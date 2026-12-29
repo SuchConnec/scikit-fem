@@ -49,3 +49,15 @@ class TestInverseMappingHex(TestInverseMapping):
                               [1., 1., 1.]]).T, m0.t)
         return m
 
+
+class TestInverseMappingLargeOffset(unittest.TestCase):
+    """Test inverse mapping when coordinates are much larger than cells."""
+
+    def test_large_offset(self):
+        x = np.linspace(0, 100, 101)
+        m = MeshQuad.init_tensor(x, x)
+        p = m.p + .15 * np.random.default_rng(0).uniform(-1, 1, m.p.shape)
+        # The default tolerance must account for floating-point cancellation
+        # in x - F when the mesh is translated far from the origin.
+        FacetBasis(MeshQuad(p + 1e5, m.t), ElementQuad1())
+

@@ -180,7 +180,7 @@ class MappingIsoparametric(Mapping):
         else:
             raise NotImplementedError
 
-    def invF(self, x, tind=None, newton_max_iters=50, newton_tol=1e-12):
+    def invF(self, x, tind=None, newton_max_iters=50, newton_tol=1e-8):
         """Newton iteration for evaluating inverse isoparametric mapping."""
         X = np.zeros(x.shape) + .5
         for _ in range(newton_max_iters):

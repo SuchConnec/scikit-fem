@@ -54,7 +54,7 @@ class MappingManifold(MappingIsoparametric):
         # shape (d, D, nelems, nqp) as in the square case
         return np.einsum('ijel,kjel->ikel', ginv, J)
 
-    def invF(self, x, tind=None, newton_max_iters=50, newton_tol=1e-12):
+    def invF(self, x, tind=None, newton_max_iters=50, newton_tol=1e-8):
         """Gauss-Newton iteration; assumes that x lies on the manifold."""
         X = np.zeros((self.dim,) + x.shape[1:]) + .5 / self.dim
         for _ in range(newton_max_iters):
